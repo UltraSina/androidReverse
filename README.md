@@ -15,9 +15,11 @@ Android Reverse IDE runs decompilation, resource editing, native binary analysis
 
 ## APK Workspaces, Projects & Signing
 
-- **Package Loading:** Opens `.apk`, `.xapk`, split `.apks` bundles, and installed applications in unified workspace trees.
+- **Package Loading:** Opens `.apk`, `.xapk`, `.apkm`, `.aab`, split `.apks` bundles, and installed applications in unified workspace trees.
 - **Saved Projects:** Saves multi-archive workspaces, pending Smali/XML/asset edits, bookmarks, and notes across sessions, with search, rename, duplicate, and reload actions.
 - **On-Device Rebuild:** Rebuilds modified APKs and split bundles directly on the device, ready for installation on modern Android versions.
+- **In-App Installation:** Installs apps directly from within the app using the install permission.
+- **APK Comparison:** Compares two APK archives and generates a detailed report of the differences.
 - **Signing & Keystores:** Signs packages with v1, v2, and v3 schemes, inspects existing certificates, and creates, imports, or exports JKS/PKCS12 keystores.
 - **Standalone Package Signer:** Signs arbitrary `.apk` or `.apks` bundles directly from the home screen without opening a full project.
 - **Workspace File Operations:** Exports, replaces, renames, inspects properties, and individually or batch-deletes files inside loaded archives.
@@ -41,7 +43,8 @@ Switch between eight selectable per-class decompilers, alongside full Smali edit
 
 Smali workflows include:
 
-- **Smali Editor:** Syntax highlighting, autocomplete, formatting, class/method/field outline navigation, and jump-to-definition.
+- **Java Compiler:** Compiles decompiled Java code back to Smali.
+- **Smali Editor:** Syntax highlighting, autocomplete, formatting, class/method/field outline navigation, jump-to-definition, and file history for switching between previously opened files.
 - **Smali Call Graph:** Traces incoming and outgoing method invocations and field read/write references across DEX files with configurable traversal depth.
 - **Smali Control Flow Graph (CFG):** Interactive method-level basic block graph showing entry/catch blocks and branch, fallthrough, switch, and exception edges.
 - **Fast Smali & XML Search & Batch Replace:** Fast search across Smali, decoded XML resources (`AndroidManifest.xml` and `res/`), strings, numbers (decimal/hex), and class/method/field names (regex, case-sensitivity, history, and result filtering), paired with previewed batch Search & Replace and syntax validation.
@@ -65,7 +68,7 @@ Available both as workspace plugins (with auto-reload) and as standalone APK/APK
 Powered by Radare2 and Ghidra:
 
 - **Live Disassembly Listing:** Assembly view with inline instruction/byte patching, NOP helpers, batch actions, binary find-and-replace, function/comment annotations, and undoable patch history.
-- **Pseudo-C Decompilation:** Decompiler view alongside assembly and hex modes in an expandable code viewer.
+- **Pseudo-C Decompilation:** Decompiler view alongside assembly and hex modes in an expandable code viewer, with a configurable analysis level.
 - **Control Flow Graph (CFG):** Interactive draggable canvas with zoom/pan, search highlighting, compact mode, and block-level instruction inspection.
 - **Call Graph & Xrefs:** Depth-adjustable caller/callee tree and cross-reference jumping.
 - **ELF Metadata & Tools:** Binary headers, PIE/NX/Canary/RELRO flags, section jumping, Data Inspector, interactive Radare2 terminal, and an offline Instruction Dictionary (ARMv7-A, ARMv8-A, x86, x86-64).
@@ -76,7 +79,7 @@ Powered by Radare2 and Ghidra:
 ## Resources, XML, Text & Image Tools
 
 - **AXML & Resource Editing:** Decodes and edits `AndroidManifest.xml`, compiled XML resources, and `resources.arsc` tables, including obfuscated resources.
-- **XML Tooling & Preview:** Syntax highlighting, autocomplete, formatting, fast workspace-wide and in-file XML search, inline Data Converter, and on-device visual Layout Preview.
+- **XML Tooling & Preview:** Syntax highlighting, autocomplete, formatting, fast workspace-wide and in-file XML search, file history for switching between previously opened files, inline Data Converter, and on-device visual Layout Preview.
 - **Code & Text Editors:** Syntax-highlighted code editors (Java, Smali, C/C++, ARM assembly, XML, JSON, hex) plus a general Text Editor supporting custom encodings, line-ending conversion, syntax validation, document outline, diff view, and checksums.
 - **Image Editor & Utilities:** Built-in image editor, persistent cross-session Global Notebook, and on-device Data Converter (`Base64`, `Hex <-> Decimal`, `Hex <-> Text`, `URL`, `Unicode Escape`, `XOR`, `Color Hex`, `XML`).
 
