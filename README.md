@@ -9,20 +9,20 @@ On-device Android reverse engineering environment for inspecting, decompiling, e
 
 ## Overview
 
-Android Reverse IDE runs decompilation, resource editing, native binary analysis, obfuscation/deobfuscation, rebuilding, and signing locally on the device. Edits are managed inside workspaces before building and signing output packages.
+Android Reverse IDE runs decompilation, resource editing, native binary analysis, obfuscation/deobfuscation, rebuilding, and signing locally on the device—engineered for fast project loading and compilation. Edits are managed inside workspaces before building and signing output packages.
 
 ---
 
 ## APK Workspaces, Projects & Signing
 
-- **Package Loading:** Opens `.apk`, `.xapk`, `.apkm`, `.aab`, split `.apks` bundles, and installed applications in unified workspace trees.
+- **Package Loading:** Opens `.apk`, `.xapk`, `.apkm`, `.aab`, split `.apks` bundles, and installed applications in unified workspace trees with horizontal scrolling for long class names.
 - **Saved Projects:** Saves multi-archive workspaces, pending Smali/XML/asset edits, bookmarks, and notes across sessions, with search, rename, duplicate, and reload actions.
-- **On-Device Rebuild:** Rebuilds modified APKs and split bundles directly on the device, ready for installation on modern Android versions.
+- **On-Device Rebuild:** Fast rebuilding of modified APKs and split bundles directly on the device, ready for installation on modern Android versions.
 - **In-App Installation:** Installs apps directly from within the app using the install permission.
 - **APK Comparison:** Compares two APK archives and generates a detailed report of the differences.
 - **Signing & Keystores:** Signs packages with v1, v2, and v3 schemes, inspects existing certificates, and creates, imports, or exports JKS/PKCS12 keystores.
 - **Standalone Package Signer:** Signs arbitrary `.apk` or `.apks` bundles directly from the home screen without opening a full project.
-- **Workspace File Operations:** Exports, replaces, renames, inspects properties, and individually or batch-deletes files inside loaded archives.
+- **Workspace File Operations:** Exports individual files and entire folders directly from the file tree, and replaces, renames, inspects properties, or individually/batch-deletes files inside loaded archives.
 
 ---
 
@@ -35,11 +35,11 @@ Switch between eight selectable per-class decompilers, alongside full Smali edit
 | **Jadx** | Primary DEX-to-Java decompiler |
 | **Jadx Fallback** | Fallback mode for classes that fail standard Jadx passes |
 | **Jadx IR** | Jadx intermediate representation output |
+| **DDC** | Fast native DEX-to-Java decompiler |
 | **Vineflower** | Java decompiler focused on structured control flow |
 | **CFR** | Handles modern Java patterns and obfuscation |
 | **Procyon** | Handles generics, enums, and lambda expressions |
 | **JD-Core** | Lightweight Java decompiler |
-| **Krakatau** | Bytecode-level disassembler |
 
 Smali workflows include:
 
@@ -52,10 +52,12 @@ Smali workflows include:
 
 ---
 
-## Deobfuscation & Obfuscation
+## Plugins, Deobfuscation & Obfuscation
 
-Available both as workspace plugins (with auto-reload) and as standalone APK/APKS batch tools on the home screen:
+Available as workspace plugins (with auto-reload) and standalone package tools:
 
+- **Signature Killer:** Signature verification bypass plugin *(does not bypass PairIP or DexProtector; compatibility varies across apps)*.
+- **Anti-Split:** Converts `.apk`, `.xapk`, `.apkm`, and `.aab` bundles into a single standalone `.apk`.
 - **Resource Deobfuscator:** Restores obfuscated resource entries and matching `res/` paths cleanly.
 - **DEX Deobfuscator:** Renames obfuscated DEX packages, classes, methods, and fields consistently.
 - **Control Flow Obfuscator:** Obfuscates Dalvik control flow inside selected packages or classes with configurable depth and include/exclude classpath rules.
@@ -65,14 +67,14 @@ Available both as workspace plugins (with auto-reload) and as standalone APK/APK
 
 ## Native Binary Analysis (ELF / Unity / Flutter)
 
-Powered by Radare2 and Ghidra:
+Powered by Radare2, Ghidra, and AOTopsy:
 
-- **Live Disassembly Listing:** Assembly view with inline instruction/byte patching, NOP helpers, batch actions, binary find-and-replace, function/comment annotations, and undoable patch history.
+- **Live Disassembly Listing:** Assembly view with inline instruction/byte patching, inline AOTopsy and IL2CPP hints directly in the Native Editor, NOP helpers, batch actions, binary find-and-replace, function/comment annotations, and undoable patch history.
 - **Pseudo-C Decompilation:** Decompiler view alongside assembly and hex modes in an expandable code viewer, with a configurable analysis level.
 - **Control Flow Graph (CFG):** Interactive draggable canvas with zoom/pan, search highlighting, compact mode, and block-level instruction inspection.
 - **Call Graph & Xrefs:** Depth-adjustable caller/callee tree and cross-reference jumping.
 - **ELF Metadata & Tools:** Binary headers, PIE/NX/Canary/RELRO flags, section jumping, Data Inspector, interactive Radare2 terminal, and an offline Instruction Dictionary (ARMv7-A, ARMv8-A, x86, x86-64).
-- **Cross-Platform Runtimes:** Unity `libil2cpp.so` metadata dumping and Flutter `libapp.so` Dart AOT analysis.
+- **Cross-Platform Runtimes:** Unity `libil2cpp.so` metadata dumping and Flutter `libapp.so` Dart AOT analysis via **AOTopsy**, with inline hints inside the Native Editor.
 
 ---
 
